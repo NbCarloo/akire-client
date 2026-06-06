@@ -10,7 +10,7 @@ export default function Home() {
   const [newArrivals, setNewArrivals] = useState([]);
 
   useEffect(() => {
-    api.get('/products?tag=new-arrival&limit=4').then(r => setNewArrivals(r.data.products));
+    api.get('/products?tag=new-arrival&limit=4').then(r => setNewArrivals(r.data?.products ?? [])).catch(() => {});
   }, []);
 
   return (
