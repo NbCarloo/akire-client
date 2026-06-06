@@ -13,7 +13,7 @@ export default function Wishlist() {
 
   useEffect(() => {
     if (!user) { navigate('/login'); return; }
-    api.get('/users/wishlist').then(r => setItems(r.data));
+    api.get('/users/wishlist').then(r => setItems(r.data ?? [])).catch(() => {});
   }, [user]);
 
   const remove = async (productId) => {

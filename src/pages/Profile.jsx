@@ -24,7 +24,7 @@ export default function Profile() {
   useEffect(() => {
     if (!user) { navigate('/login'); return; }
     setEditForm({ name: user.name, email: user.email, password: '' });
-    api.get('/orders/my-orders').then(r => setOrders(r.data));
+    api.get('/orders/my-orders').then(r => setOrders(r.data ?? [])).catch(() => {});
   }, [user]);
 
   const handleUpdate = async (e) => {

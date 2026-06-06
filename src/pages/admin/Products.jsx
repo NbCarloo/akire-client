@@ -15,7 +15,7 @@ export default function AdminProducts() {
     try {
       const params = { page, limit: 20, ...(search && { search }) };
       const { data } = await api.get('/products', { params: { ...params, isActive: undefined } });
-      setProducts(data.products);
+      setProducts(data?.products ?? []);
       setTotal(data.total);
     } finally {
       setLoading(false);

@@ -19,7 +19,7 @@ export default function AdminOrders() {
   const fetch = async () => {
     const params = { page, limit: 25, ...(statusFilter && { status: statusFilter }) };
     const { data } = await api.get('/admin/orders', { params });
-    setOrders(data.orders);
+    setOrders(data?.orders ?? []);
     setTotal(data.total);
   };
 

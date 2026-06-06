@@ -30,7 +30,7 @@ export default function ProductDetail() {
 
   useEffect(() => {
     if (product) {
-      api.get(`/reviews/${product._id}`).then(r => setReviews(r.data));
+      api.get(`/reviews/${product._id}`).then(r => setReviews(r.data ?? []));
     }
   }, [product?._id]);
 
